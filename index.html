@@ -1,0 +1,604 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Большая Энциклопедия Какашек | Спецпроект им. Глеба Хомко</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --card-hover: #1f242c;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --accent: #d29922;
+            --accent-secondary: #58a6ff;
+            --border: #30363d;
+            --badge-green: #238636;
+            --badge-yellow: #9e6a03;
+            --badge-red: #da3633;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background: rgba(13, 17, 23, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Главный экран */
+        .hero {
+            padding: 70px 0 50px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gleb-banner {
+            display: inline-block;
+            background: rgba(210, 153, 34, 0.15);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 720px;
+            margin: 0 auto 30px;
+        }
+
+        .quote-box {
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            max-width: 650px;
+            margin: 0 auto;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .quote-author {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Секции */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-size: 1.05rem;
+        }
+
+        /* Бристольская шкала */
+        .bristol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .type-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .type-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .type-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .type-num {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-bad { background: rgba(218, 54, 51, 0.2); color: #ff7b72; }
+        .badge-warn { background: rgba(158, 106, 3, 0.25); color: #e3b341; }
+        .badge-good { background: rgba(35, 134, 54, 0.25); color: #56d364; }
+
+        .type-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            letter-spacing: 3px;
+        }
+
+        .type-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .type-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .type-advice {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Цветовая палитра */
+        .color-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .color-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .color-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 4px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .color-info h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .color-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Научные факты */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .fact-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .fact-stat {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+        }
+
+        /* Интерактивный тест */
+        .quiz-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .quiz-btn {
+            background: #21262d;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--accent);
+            background: #2b313a;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid var(--accent-secondary);
+            border-radius: 8px;
+            display: none;
+        }
+
+        /* Подвал */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .gleb-highlight {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .color-item { flex-direction: column; gap: 10px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">💩 КопроЭнциклопедия</a>
+            <nav>
+                <a href="#bristol">7 типов</a>
+                <a href="#colors">Цвета</a>
+                <a href="#facts">Научные факты</a>
+                <a href="#quiz">Тест от Глеба</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="gleb-banner">🏆 Официальный спецпроект при поддержке Глеба Хомко</div>
+            <h1>Полная энциклопедия видов какашек</h1>
+            <p>Подробнейший научный справочник о том, как работает человеческий организм, о чем говорит форма, текстура и цвет стула, и почему каждый уважающий себя исследователь должен знать Бристольскую шкалу.</p>
+            
+            <div class="quote-box">
+                <div class="quote-text">«Познай свой кишечник — и ты познаешь всю Вселенную. Настоящая наука начинается там, куда другие боятся заглянуть».</div>
+                <div class="quote-author">— Глеб Хомко, главный почетный консультант и вдохновитель портала</div>
+            </div>
+        </section>
+
+        <!-- Бристольская шкала -->
+        <section id="bristol">
+            <h2>Бристольская шкала форм кала (7 типов)</h2>
+            <p class="section-desc">Разработана в 1997 году доктором Кеном Хитоном в Бристольском университете. Используется врачами по всему миру (и лично Глебом Хомко для научных дискуссий) для оценки времени прохождения пищи через ЖКТ.</p>
+
+            <div class="bristol-grid">
+                <!-- Тип 1 -->
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <span class="type-num">Тип 1</span>
+                            <span class="badge badge-bad">Сильный запор</span>
+                        </div>
+                        <div class="type-icon">⚫ ⚫ ⚫</div>
+                        <div class="type-title">Отдельные твердые комочки</div>
+                        <p class="type-desc">Похожи на орехи или «овечий кал». Очень трудно продвигаются по кишечнику и выходят с большим усилием. Означает, что масса находилась в толстой кишке слишком долго и потеряла всю влагу.</p>
+                    </div>
+                    <div class="type-advice"><strong>Вердикт:</strong> Срочно пить больше чистой воды и добавить клетчатку (овощи, отруби).</div>
+                </div>
+
+                <!-- Тип 2 -->
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <span class="type-num">Тип 2</span>
+                            <span class="badge badge-warn">Легкий запор</span>
+                        </div>
+                        <div class="type-icon">🥜🌭</div>
+                        <div class="type-title">Комковатая колбаска</div>
+                        <p class="type-desc">По форме напоминает сосиску, но состоит из плотно спрессованных отдельных комочков. Признак замедленной моторики кишечника и легкого обезвоживания.</p>
+                    </div>
+                    <div class="type-advice"><strong>Вердикт:</strong> Больше двигаться (ходьба, спорт) и не забывать про стакан воды с утра.</div>
+                </div>
+
+                <!-- Тип 3 -->
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <span class="type-num">Тип 3</span>
+                            <span class="badge badge-good">Норма</span>
+                        </div>
+                        <div class="type-icon">🥖</div>
+                        <div class="type-title">Колбаска с трещинами на поверхности</div>
+                        <p class="type-desc">Имеет четкую цилиндрическую форму, но на поверхности видны характерные трещинки. Это абсолютно здоровый вариант, хотя организму не помешает чуть больше жидкости.</p>
+                    </div>
+                    <div class="type-advice"><strong>Вердикт:</strong> Отличный результат! Глеб Хомко одобряет такой уровень стабильности.</div>
+                </div>
+
+                <!-- Тип 4 -->
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <span class="type-num">Тип 4</span>
+                            <span class="badge badge-good">Золотой стандарт</span>
+                        </div>
+                        <div class="type-icon">🍌🐍</div>
+                        <div class="type-title">Гладкая и мягкая колбаска (или змейка)</div>
+                        <p class="type-desc">Абсолютный идеал в мире гастроэнтерологии. Легко выходит, сохраняет форму, не требует усилий и оставляет чувство полного комфорта. Идеальный баланс воды и пищевых волокон.</p>
+                    </div>
+                    <div class="type-advice"><strong>Вердикт:</strong> Эталон! Занесен в Зал Славы имени Глеба Хомко как образец совершенства.</div>
+                </div>
+
+                <!-- Тип 5 -->
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <span class="type-num">Тип 5</span>
+                            <span class="badge badge-warn">Нехватка клетчатки</span>
+                        </div>
+                        <div class="type-icon">☁️ ☁️</div>
+                        <div class="type-title">Мягкие комочки с четкими краями</div>
+                        <p class="type-desc">Легко проходят, выходят отдельными мягкими фрагментами. Часто бывает у людей, которые едят мало грубых пищевых волокон, или при легком ускорении пищеварения.</p>
+                    </div>
+                    <div class="type-advice"><strong>Вердикт:</strong> В пределах нормы, но стоит добавить в рацион каши, яблоки и зелень.</div>
+                </div>
+
+                <!-- Тип 6 -->
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <span class="type-num">Тип 6</span>
+                            <span class="badge badge-bad">Легкая диарея</span>
+                        </div>
+                        <div class="type-icon">🍦🌀</div>
+                        <div class="type-title">Рыхлые хлопья с рваными краями</div>
+                        <p class="type-desc">Кашицеобразная масса без четкой формы. Говорит о том, что пища прошла через кишечник слишком быстро, и вода не успела всосаться обратно в организм. Часто связано со стрессом или острой едой.</p>
+                    </div>
+                    <div class="type-advice"><strong>Вердикт:</strong> Уменьшить стресс, исключить острое, кофе и жирное на пару дней.</div>
+                </div>
+
+                <!-- Тип 7 -->
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <span class="type-num">Тип 7</span>
+                            <span class="badge badge-bad">Сильная диарея</span>
+                        </div>
+                        <div class="type-icon">🌊💧</div>
+                        <div class="type-title">Полностью жидкий стул</div>
+                        <p class="type-desc">Никаких твердых частиц, сплошная жидкость. Кишечник максимально быстро избавляется от содержимого из-за инфекции, отравления или непереносимости продуктов.</p>
+                    </div>
+                    <div class="type-advice"><strong>Вердикт:</strong> Главная опасность — обезвоживание. Пить регидратационные растворы и следить за самочувствием.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Цвета -->
+        <section id="colors">
+            <h2>О чем говорит цвет?</h2>
+            <p class="section-desc">Оттенок зависит от работы печени, желчного пузыря и того, что вы ели последние 24–48 часов.</p>
+
+            <div class="color-list">
+                <div class="color-item">
+                    <div class="color-dot" style="background-color: #6f4e37;"></div>
+                    <div class="color-info">
+                        <h3>Коричневый (все оттенки от светлого до темного)</h3>
+                        <p><strong>Абсолютная норма.</strong> Этот цвет дает стеркобилин — пигмент, который образуется при переработке желчи бактериями кишечника.</p>
+                    </div>
+                </div>
+
+                <div class="color-item">
+                    <div class="color-dot" style="background-color: #2e8b57;"></div>
+                    <div class="color-info">
+                        <h3>Зеленый</h3>
+                        <p>Чаще всего означает, что вы съели много зеленых овощей (шпинат, брокколи), продуктов с пищевыми красителями или пища прошла через кишечник слишком быстро, и желчь не успела поменять цвет.</p>
+                    </div>
+                </div>
+
+                <div class="color-item">
+                    <div class="color-dot" style="background-color: #e6c200;"></div>
+                    <div class="color-info">
+                        <h3>Желтый (жирный, с резким запахом)</h3>
+                        <p>Указывает на избыток непереваренных жиров. Может возникать при обильной жирной пище или проблемах с поджелудочной железой.</p>
+                    </div>
+                </div>
+
+                <div class="color-item">
+                    <div class="color-dot" style="background-color: #111111;"></div>
+                    <div class="color-info">
+                        <h3>Черный</h3>
+                        <p>Безобидная причина: прием активированного угля, препаратов железа, висмута или поедание черники/лакрицы. Если ничего из этого не было — это повод обратиться к врачу.</p>
+                    </div>
+                </div>
+
+                <div class="color-item">
+                    <div class="color-dot" style="background-color: #c0392b;"></div>
+                    <div class="color-info">
+                        <h3>Красный</h3>
+                        <p>В 80% случаев виновата свекла, томатный сок или красный краситель. Если же их в рационе не было — это сигнал проверить нижние отделы кишечника.</p>
+                    </div>
+                </div>
+
+                <div class="color-item">
+                    <div class="color-dot" style="background-color: #dcdde1;"></div>
+                    <div class="color-info">
+                        <h3>Светлый / Белесый (глинистый)</h3>
+                        <p>Означает нехватку желчи. Может быть реакцией на некоторые лекарства (например, средства от изжоги) или сигналом о застое желчи.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Научные факты -->
+        <section id="facts">
+            <h2>Невероятные научные факты</h2>
+            <p class="section-desc">Подборка проверенной статистики, которую команда проекта собрала совместно с Глебом Хомко.</p>
+
+            <div class="facts-grid">
+                <div class="fact-box">
+                    <div class="fact-stat">75%</div>
+                    <p>Именно столько в здоровом стуле составляет обычная вода. Остальные 25% — это бактерии, непереваренная клетчатка, слизь и отмершие клетки.</p>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-stat">50%</div>
+                    <p>Сухой массы составляют живые и мертвые бактерии микробиома. В одном грамме содержится больше микроорганизмов, чем людей на Земле.</p>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-stat">24–72 ч</div>
+                    <p>Среднее время путешествия еды от тарелки до финиша. У мужчин этот процесс в среднем идет немного быстрее, чем у женщин.</p>
+                </div>
+                <div class="fact-box">
+                    <div class="fact-stat">Тонет!</div>
+                    <p>В норме какашка должна медленно тонуть. Если она упорно плавает на поверхности, значит, в ней много газов или непереваренного жира.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактив -->
+        <section id="quiz">
+            <h2>Интерактивный анализатор им. Глеба Хомко</h2>
+            <p class="section-desc">Выбери тип по Бристольской шкале, чтобы получить персональный комментарий от нашей виртуальной лаборатории:</p>
+
+            <div class="quiz-box">
+                <div class="quiz-buttons">
+                    <button class="quiz-btn" onclick="showResult(1)">Тип 1 (Орешки)</button>
+                    <button class="quiz-btn" onclick="showResult(2)">Тип 2 (Комковатая)</button>
+                    <button class="quiz-btn" onclick="showResult(3)">Тип 3 (С трещинами)</button>
+                    <button class="quiz-btn" onclick="showResult(4)">Тип 4 (Идеальная змейка)</button>
+                    <button class="quiz-btn" onclick="showResult(5)">Тип 5 (Мягкие кусочки)</button>
+                    <button class="quiz-btn" onclick="showResult(6)">Тип 6 (Хлопья)</button>
+                    <button class="quiz-btn" onclick="showResult(7)">Тип 7 (Вода)</button>
+                </div>
+                <div id="quiz-output" class="quiz-result"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Всемирная КопроЭнциклопедия. Разработано специально для <span class="gleb-highlight">Глеба Хомко</span> и всех ценителей фундаментальной науки.</p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">Информация носит образовательный и развлекательный характер.</p>
+        </footer>
+    </div>
+
+    <script>
+        function showResult(type) {
+            const output = document.getElementById('quiz-output');
+            const messages = {
+                1: "<strong>Диагноз лаборатории:</strong> Уровень засухи: Сахара. Глеб Хомко настоятельно рекомендует выпить два стакана воды прямо сейчас и съесть яблоко.",
+                2: "<strong>Диагноз лаборатории:</strong> Кишечник работает в режиме энергосбережения. Добавь немного овощей и прогуляйся пешком!",
+                3: "<strong>Диагноз лаборатории:</strong> Твердая пятерка! Организм работает как швейцарские часы. Глеб Хомко жмет тебе руку.",
+                4: "<strong>Диагноз лаборатории:</strong> БИНГО! Абсолютный чемпионский уровень! Этот экземпляр заслуживает золотой медали имени Глеба Хомко.",
+                5: "<strong>Диагноз лаборатории:</strong> Немного не хватает клетчатки. Съешь овсянку или пару бананов, и всё придет в норму.",
+                6: "<strong>Диагноз лаборатории:</strong> Турбо-режим включен! Видимо, вчера было что-то острое или слишком много кофе. Дай желудку отдохнуть.",
+                7: "<strong>Диагноз лаборатории:</strong> Тревога! Максимальное ускорение! Пей больше воды, береги себя и не отходи далеко от базы."
+            };
+            output.innerHTML = messages[type];
+            output.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
